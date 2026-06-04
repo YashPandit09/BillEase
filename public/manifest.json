@@ -1,0 +1,8 @@
+{
+  "short_name": "BillEase",
+  "name": "BillEase Invoice Management",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#4285f4",
+  "background_color": "#ffffff"
+}

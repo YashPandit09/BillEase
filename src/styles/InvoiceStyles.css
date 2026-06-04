@@ -1,0 +1,534 @@
+/* ============================================================
+   Invoice screens — chrome is themed; the bill PREVIEW keeps
+   its black/white look so it mirrors the printed PDF.
+   (Buttons, modals, and base form controls come from App.css.)
+   ============================================================ */
+
+.invoice-generator {
+  position: relative;
+}
+
+/* ---- Toolbars ---- */
+.invoice-toolbar,
+.list-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---- Edit panel (add/edit line item) ---- */
+.edit-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.edit-panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.edit-panel .inline-form {
+  align-items: flex-end;
+}
+
+.edit-panel .form-group {
+  margin-bottom: 0;
+}
+
+.edit-item-form {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.edit-item-form h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.inline-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.product-controls,
+.customer-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.product-controls .form-control,
+.customer-controls .form-control {
+  flex: 1;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+.btn-ghost.icon-danger:hover:not(:disabled) {
+  background: #fef2f2;
+  color: var(--danger);
+}
+
+.preview-label {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+   The bill preview (intentionally black/white, matches the PDF)
+   ============================================================ */
+.invoice-container {
+  max-width: 210mm;
+  margin: 0 auto 12px;
+  padding: 16px;
+  border: 1px solid #000;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  line-height: 1.4;
+  color: #000;
+}
+
+/* compact, lightly-bordered inputs inside the preview */
+.invoice-container .form-control {
+  width: 100%;
+  font-size: 11px;
+  padding: 3px 6px;
+  border: 1px solid #d4d4d8;
+  border-radius: 4px;
+  color: #000;
+  font-family: inherit;
+}
+
+.invoice-container .form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-soft);
+}
+
+.invoice-container .inline-input {
+  width: auto;
+  display: inline-block;
+  min-width: 90px;
+}
+
+.invoice-container input[type="date"].inline-input {
+  min-width: 140px;
+}
+
+/* Header */
+.invoice-header.tax-invoice {
+  text-align: center;
+  border-bottom: 1px solid #000;
+  padding-bottom: 10px;
+}
+
+.invoice-header h1.company-name {
+  font-size: 18px;
+  margin: 5px 0;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.invoice-header p {
+  margin: 2px 0;
+  font-size: 11px;
+}
+
+.company-gstin {
+  font-weight: bold;
+}
+
+.tax-invoice-title {
+  font-size: 14px;
+  margin: 8px 0 0;
+  font-weight: bold;
+}
+
+/* Meta / receiver grid */
+.invoice-details-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoice-details-table td {
+  border: 1px solid #000;
+  padding: 5px 8px;
+  font-size: 11px;
+  vertical-align: top;
+}
+
+.invoice-details-table .label-cell {
+  font-weight: 600;
+  width: 18%;
+}
+
+.invoice-details-table .right-col {
+  width: 38%;
+}
+
+.details-header {
+  font-weight: bold;
+  background-color: #f9f9f9;
+}
+
+.receiver-details {
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+.receiver-details p {
+  margin: 3px 0;
+}
+
+.customer-selection {
+  margin-bottom: 6px;
+}
+
+.challan-details-cell p {
+  margin: 5px 0;
+}
+
+/* Item table */
+.invoice-table-container {
+  margin: 10px 0;
+  overflow-x: auto;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.invoice-table th,
+.invoice-table td {
+  border: 1px solid #000;
+  padding: 6px;
+  text-align: left;
+}
+
+.invoice-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+/* Summary */
+.invoice-footer {
+  margin-top: 5px;
+}
+
+.invoice-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoice-summary-table td {
+  border: 1px solid #000;
+  vertical-align: top;
+}
+
+.amount-words-cell {
+  width: 60%;
+}
+
+.totals-cell {
+  width: 40%;
+}
+
+.amount-in-words {
+  padding: 5px 8px;
+}
+
+.summary-value.words {
+  text-transform: capitalize;
+  margin-top: 5px;
+}
+
+.totals-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.totals-table td {
+  border: 1px solid #ddd;
+  padding: 2px 5px;
+  font-size: 11px;
+}
+
+.tax-rate {
+  text-align: center;
+}
+
+.grand-total {
+  font-weight: bold;
+  background-color: #f2f2f2;
+}
+
+/* Signature */
+.invoice-signature {
+  display: flex;
+  border: 1px solid #000;
+  border-top: none;
+  min-height: 90px;
+  font-size: 11px;
+}
+
+.invoice-signature .sig-left {
+  width: 60%;
+  border-right: 1px solid #000;
+}
+
+.invoice-signature .sig-right {
+  width: 40%;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.signature-for {
+  font-weight: bold;
+  text-align: center;
+}
+
+.signature-line {
+  margin-top: auto;
+  text-align: center;
+  padding-top: 30px;
+}
+
+/* ============================================================
+   Invoice list
+   ============================================================ */
+.list-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.list-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.list-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  margin-bottom: 16px;
+  color: var(--text-muted);
+}
+
+.list-search input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: transparent;
+}
+
+.invoice-list .card {
+  overflow: hidden;
+}
+
+.invoices-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.invoices-table th,
+.invoices-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.invoices-table th {
+  background: var(--surface-2);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.invoices-table tr:last-child td {
+  border-bottom: none;
+}
+
+.invoice-row {
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.invoice-row:hover {
+  background: var(--primary-soft);
+}
+
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.chip-gst {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.chip-igst {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 48px 16px;
+}
+
+.empty-state p {
+  margin-top: 10px;
+}
+
+/* ============================================================
+   Seller settings
+   ============================================================ */
+.settings-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+  padding: 22px;
+}
+
+/* ============================================================
+   Print + PDF export — show only the bill preview
+   ============================================================ */
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .app-container {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .invoice-container {
+    box-shadow: none;
+    margin: 0;
+    width: 100%;
+  }
+
+  .invoice-container .form-control {
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
+}
+
+.invoice-container.pdf-export {
+  box-shadow: none;
+}
+
+.invoice-container.pdf-export .no-print {
+  display: none !important;
+}
+
+.invoice-container.pdf-export .form-control {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+@media (max-width: 720px) {
+  .stat-cards {
+    grid-template-columns: 1fr;
+  }
+  .settings-form {
+    grid-template-columns: 1fr;
+  }
+}
